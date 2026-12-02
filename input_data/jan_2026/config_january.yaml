@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: ASSUME Developers
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+iex_dam:
+  start_date: 2026-01-01 00:00
+  end_date: 2026-01-31 00:00
+  time_step: 0.25h
+  save_frequency_hours: 1
+  save_forecasts: true
+  forecast_save_file: outputs/example_01c_eom_only/saved_forecasts_eom_only.csv
+
+  markets_config:
+    EOM:
+      operator: EOM_operator
+      product_type: energy
+      products:
+        - duration: 0.25h
+          count: 96
+          first_delivery: 2h
+      opening_frequency: 24h
+      opening_duration: 2h
+      volume_unit: MWh
+      maximum_bid_volume: 100000
+      maximum_bid_price: 10000
+      minimum_bid_price: 1
+      price_unit: INR/MWh
+      market_mechanism: pay_as_clear
